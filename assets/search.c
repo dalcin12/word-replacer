@@ -120,12 +120,13 @@ void change_word(char* word, char* buffer, int quantity, char* substitute) {
 			new_buffer[b] = ' ';
 			b += 1;
 
-			for (int d = aux + (int)strlen(word) + 2; d < (int)strlen(buffer) + difference; d++) {
+			for (int d = (aux + (int)strlen(word) + 2); d < (int)strlen(buffer); d++) {
 				new_buffer[b] = buffer[d];
 				b++;
 			}
 
-			new_buffer[b] = '\0';
+			new_buffer[b] = ' ';
+			new_buffer[b + 1] = '\0';
 
 		} else {
 			quantity--;
@@ -136,7 +137,7 @@ void change_word(char* word, char* buffer, int quantity, char* substitute) {
 	}
 
 	buffer = &new_buffer[0];
-
+	printf("Palavra modificada com sucesso!\n");
 	printf("%s\n", buffer);
 }
 
